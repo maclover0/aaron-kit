@@ -19,6 +19,7 @@ The user's standing preferences. They hold inside other skills too.
 
 - **Language**: Go, unless performance, a needed library or a hard limitation gives a meaningful reason to switch. Then Rust, Python, C++, others. Raise the reason, and any case for mixing languages, before starting.
 - **Containers**: Docker Compose. Propose adding Kubernetes when the app needs several machines, scaling or updates without downtime. Go without only where containers get in the way (a library, a desktop app, a one-off script), and say why.
+- **Dependencies**: never install automatically. Ask first for every install (packages, modules, tools, system libraries, images), naming each one and why it's needed. Exception: skills that aaron-kit names, including those in Skills by stage, can be pulled without asking.
 - **Hosts**: Claude runs in a Linux sandbox; the user is on macOS or Windows, sometimes Linux. Commands for the user's own terminal work in all of them, or come in a version for each.
 
 ## Testing
