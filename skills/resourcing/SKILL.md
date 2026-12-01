@@ -13,7 +13,8 @@ The user's standing preferences. They hold inside other skills too.
 - Answer short; give detail on request.
 - Label each step of a plan or task list with its expense, and split High steps where possible. **Low**: a few files, clear change. **Med**: several files, or some investigation. **High**: broad changes, subagents, or uncertain scope.
 - Recommend subagents when they would help, and ask before starting them. A skill the user chose that needs subagents counts as a yes.
-- Suggest a fresh session when context is getting out of hand, or when something big interrupts the work (a major bug, a design change). First save progress, the next step and the new problem to `DESIGN.md`, or to a handoff if there is none.
+- Suggest a fresh session when context is getting out of hand, or when something big interrupts the work (a major bug, a design change). First save progress, the next step and the new problem to `DESIGN.md`.
+- Handoffs always go in `DESIGN.md`. If there is none, start it from `../basic-setup/templates/base/DESIGN.md`, replacing `{{PROJECT}}`.
 
 ## Stack
 
@@ -29,6 +30,14 @@ Rate each change's risk in one line, then test to match; when torn, take the hig
 - **Low** (docs, wording, styling, isolated cosmetic change): a build check or nothing.
 - **Med** (logic inside one package): that package's tests and its direct callers' tests.
 - **High** (shared helpers, data formats, database, dependencies, public interfaces, several packages): the full suite.
+
+### TESTING.md
+
+`TESTING.md` at the project root is the live list of tests the user still owes: checks that can't run in the moment, such as on the user's own machine or OS, with real hardware, accounts or data, after a deploy, or by eye in the UI.
+
+- When a change leaves such a check, add one line to `TESTING.md` (create it if missing): the date, what to test and how, and the change behind it. Say in the reply what was added.
+- Before planning, read it and raise open lines the work touches or makes testable now.
+- When the user reports a line passed, delete it. A failure becomes a bug to diagnose, and its line stays until the fix is confirmed.
 
 ## Commit messages
 
@@ -51,5 +60,5 @@ From `mattpocock-skills` unless marked; if it is missing, say so once. Load a sk
 | Writing features | tdd | `/implement` for one spec or ticket |
 | Something broken | diagnosing-bugs | |
 | Finishing a change of Med or High risk | code-review | |
-| Ending a session | | `/handoff` to continue, `/retro` after a rough one |
+| Ending a session | | `/handoff` to continue (into `DESIGN.md`), `/retro` after a rough one |
 | User wants to learn | | `/teach`, in its own folder |

@@ -44,7 +44,7 @@ put() { # put <destination> <template or empty>
   sed -e "s/{{PROJECT}}/$project_esc/g" -e "s/{{MODULE}}/$module/g" -e "s/{{GOVERSION}}/$gover/g" -e "s/{{SLUG}}/$slug/g" -e "s/{{TESTCMD}}/$testcmd_esc/g" "$templates/$2" > "$1"
 }
 
-known=" README.md CLAUDE.md DESIGN.md GLOSSARY.md .gitignore .env .env.example .secrets .claude .git core helpers assets data tests main.go go.mod go.sum .gitattributes Dockerfile .dockerignore compose.yaml compose.yml docker-compose.yml docker-compose.yaml k8s LICENSE .DS_Store "
+known=" README.md CLAUDE.md DESIGN.md GLOSSARY.md TESTING.md .gitignore .env .env.example .secrets .claude .git core helpers assets data tests main.go go.mod go.sum .gitattributes Dockerfile .dockerignore compose.yaml compose.yml docker-compose.yml docker-compose.yaml k8s LICENSE .DS_Store "
 for f in * .[!.]*; do
   exists "$f" || continue
   # docs/ is allowed only for the issue tracker setup in docs/agents

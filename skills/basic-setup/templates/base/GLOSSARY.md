@@ -14,6 +14,8 @@ Project terms, one or two sentences each, with words to avoid.
 
 **GLOSSARY.md**: shared terms, and what each file and folder is for.
 
+**TESTING.md**: tests the user still needs to run by hand, kept until they pass. Created when the first one comes up.
+
 **core/**: the main logic of the app.
 
 **helpers/**: handlers and small reused functions, such as cleaning and normalizing. Independent of `core`.
